@@ -30,7 +30,7 @@ And under **queue_publishers** we can specify publishers for a queue. and the at
 
 #### Topic publisher
 
-Configuration for Topic publisher is as follows. Here we are creating a topic publisher, publishing 100 messages to the topic _**games.football.sriLanka**_
+Configuration for a topic publisher is as follows. Here we are creating a topic publisher, publishing 100 messages to the topic _**games.football.sriLanka**_
 
 ```
 initial_context_factory: org.wso2.andes.jndi.PropertiesFileInitialContextFactory
