@@ -26,7 +26,7 @@ queue_publishers:
 
 `initial_context_factory`, `connection_factory_name_prefix`, `connection_factory_name`, `client_id` and `virtualhost_name` are configurations that are needed for the underlying AMQP client. And these are pretty standard and you can copy them as it is.
 
-And under **queue_publishers** we can specify publishers for a queue. and the variables under publishers are pretty much self explanatory. If we want a topic publisher we can use the **topic_publishers** tag in place of **queue_publishers**.
+And under **queue_publishers** we can specify publishers for a queue. and the attributes under publishers are pretty much self explanatory. If we want a topic publisher we can use the **topic_publishers** tag in place of **queue_publishers**.
 
 #### Topic publisher
 
