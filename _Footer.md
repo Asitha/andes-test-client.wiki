@@ -1,0 +1,1 @@
+Start writing your own custom test. Follow the step by step guide on how to write your own test [here](https://github.com/Asitha/andes-test-client/wiki/Get-started-with-writing-your-own-test).
