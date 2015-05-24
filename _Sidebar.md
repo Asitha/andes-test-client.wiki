@@ -1,1 +1,1 @@
-[Write your own test](https://github.com/Asitha/andes-test-client/wiki/Write-your-own-test)
+[How to write your own test](https://github.com/Asitha/andes-test-client/wiki/Get-started-with-writing-your-own-test)
