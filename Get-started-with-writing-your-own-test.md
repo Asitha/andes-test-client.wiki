@@ -167,3 +167,5 @@ durable_subscribers:
 ```
 
 Note that we have the attribute **sub_id** and **unsubscribe_on_finish** attributes here. For durable subscriptions sub_id, for subscription id, attribute is mandatory. If Unsubscribe_on_finish is not present it will default to false. Hence the subscriber will disconnect at the end of test.
+
+For more details on the attributes see the [Configuration attributes in detail](https://github.com/Asitha/andes-test-client/wiki/Configuration-attributes-in-detail) page
