@@ -8,4 +8,4 @@ Currently this client supports testing AMQP protocol based functionality of MB.
 
 Configuring the client for a specific test is really easy. You just have to edit the _client.yaml_ file found at _conf_ directory within the client directory
 
-Get started by following the [step by step guide to writing your own test configuration](https://github.com/Asitha/andes-test-client/wiki/Get-started-with-writing-your-own-test)  
+##### **Get started by following the** [**step by step guide to writing your own test configuration**](https://github.com/Asitha/andes-test-client/wiki/Get-started-with-writing-your-own-test)  
