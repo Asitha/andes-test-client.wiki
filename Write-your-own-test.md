@@ -1,4 +1,4 @@
-ATC uses `conf/client.yaml` by default to configure test cases. This configuration file contains four scopes for configuration variables. You need to understand them to configure the client. They are
+ATC uses `conf/client.yaml` by default to configure test cases. This configuration file contains four scopes for configuration variables. They are
 
 | Scope | Description |
 |------| ------------|
