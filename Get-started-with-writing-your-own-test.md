@@ -5,7 +5,7 @@ In this article we'll go through a common set of use cases of performance testin
 ## Single publisher
 
 #### Queue Publisher
-First of all we'll write a test configuration to publish 100 messages to a queue named **TestQueue**
+First of all we'll write a test configuration to publish 100 messages to a queue named _TestQueue_
 
 ```
 initial_context_factory: org.wso2.andes.jndi.PropertiesFileInitialContextFactory
@@ -30,7 +30,7 @@ And under **queue_publishers** we can specify publishers for a queue. and the at
 
 #### Topic publisher
 
-Configuration for a topic publisher is as follows. Here we are creating a topic publisher, publishing 100 messages to the topic _**games.football.sriLanka**_
+Configuration for a topic publisher is as follows. Here we are creating a topic publisher, publishing 100 messages to the topic _games.football.sriLanka_
 
 ```
 initial_context_factory: org.wso2.andes.jndi.PropertiesFileInitialContextFactory
