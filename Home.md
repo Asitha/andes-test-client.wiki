@@ -1,4 +1,4 @@
-# Welcome to the andes-test-client wiki!
+# Welcome to the Andes test client wiki!
 
 Andes Test Client (ATC) is a performance testing client for WSO2 Message Broker.
 
