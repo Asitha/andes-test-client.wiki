@@ -282,6 +282,7 @@ queue_publishers:
     message_count: 100
     transaction_enable: true
     transaction_batch_size: 100
+    failover_params: failover='roundrobin'&brokerlist='tcp://192.168.1.33:5672?connectdelay='1000'&connecttimeout='3000'&retries='1';tcp://192.168.1.33:5673?connectdelay='1000'&connecttimeout='3000'&retries='1''
 
 queue_subscribers:
   - queue_name: testQueue
@@ -289,6 +290,12 @@ queue_subscribers:
     message_count: 100
 ```
 
-Addition here is the `transaction_enable` attribute and the `transaction_batch_size` attribute. By setting `transactional_enable` to `true` the publisher will publish messages in a transactional manner. If we set the `transaction_batch_size` we inform the publisher to batch transactional messages before committing. This is the maximum batch size of a commit. This can be a lesser value. Underneath client uses Disruptor to batch and commit messages to the broker.  
+Additions here are the `transaction_enable`, `failover_params` and `transaction_batch_size` attributes. 
+
+By setting `transaction_enable` to `true` the publisher will publish messages in a transaction. 
+
+If we set the `transaction_batch_size` we inform the publisher to batch messages in a transaction before committing. This is the maximum batch size of a commit. This can be a lesser value. Underneath client uses Disruptor to batch and commit messages to the broker.  
+
+`failover_params` can also be defined if you are trying a transaction based publishing in a failover scenario. This is the same failover param string used in underlying Andes client.
 
 For more details on the attributes see the [Configuration attributes in detail](https://github.com/Asitha/andes-test-client/wiki/Configuration-attributes-in-detail) page
