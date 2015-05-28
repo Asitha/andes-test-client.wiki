@@ -15,16 +15,33 @@ connection_factory_name: andesConnectionfactory
 client_id: carbon
 virtualhost_name: carbon
 
+username: admin
+password: admin
+hostname: localhost
+port: 5672
+print_per_messages: 1000
+
+console_report_enable: true
+console_report_update_interval_seconds: 120
+
+jmx_report_enable: false
+
+csv_report_enable: true
+csv_report_update_interval_seconds: 1
+
+csv_gauges_update_interval_milis: 1000
+
 queue_publishers:
   - queue_name: testQueue
     message_count: 100
-    hostname: localhost
-    port: 5672
-    username: admin
-    password: admin
+
 ```
 
-`initial_context_factory`, `connection_factory_name_prefix`, `connection_factory_name`, `client_id` and `virtualhost_name` are configurations that are needed for the underlying AMQP client. And these are pretty standard and you can copy them as it is.
+`initial_context_factory`, `connection_factory_name_prefix`, `connection_factory_name`, `client_id` and `virtualhost_name` are configurations that are needed for the underlying AMQP client. And these are pretty standard and you can copy them as it is. 
+
+And we have defined the `username`, `password`, `hostname`, `port` values in global scope. And the created publisher uses these values. If we want to override them we can define the attribute at publisher scope. This will override the global attribute and the publisher will use the publisher scope attribute.   
+
+Other values are statistic reporting related global scoped values that you don't need to worry at this moment. More details on attributes and their scopes can be found at [configuration attributes in detail](https://github.com/Asitha/andes-test-client/wiki/Configuration-attributes-in-detail) page.
 
 And under **queue_publishers** we can specify publishers for a queue. and the attributes under publishers are pretty much self explanatory. If we want a topic publisher we can use the **topic_publishers** tag in place of **queue_publishers**.
 
@@ -39,6 +56,22 @@ connection_factory_name: andesConnectionfactory
 
 client_id: carbon
 virtualhost_name: carbon
+
+username: admin
+password: admin
+hostname: localhost
+port: 5672
+print_per_messages: 1000
+
+console_report_enable: true
+console_report_update_interval_seconds: 120
+
+jmx_report_enable: false
+
+csv_report_enable: true
+csv_report_update_interval_seconds: 1
+
+csv_gauges_update_interval_milis: 1000
 
 topic_publishers:
   - queue_name: games.football.sriLanka
@@ -62,6 +95,22 @@ connection_factory_name: andesConnectionfactory
 
 client_id: carbon
 virtualhost_name: carbon
+
+username: admin
+password: admin
+hostname: localhost
+port: 5672
+print_per_messages: 1000
+
+console_report_enable: true
+console_report_update_interval_seconds: 120
+
+jmx_report_enable: false
+
+csv_report_enable: true
+csv_report_update_interval_seconds: 1
+
+csv_gauges_update_interval_milis: 1000
 
 queue_publishers:
   - queue_name: testQueue
@@ -88,11 +137,22 @@ virtualhost_name: carbon
 username: admin
 password: admin
 hostname: localhost
+port: 5672
+print_per_messages: 1000
+
+console_report_enable: true
+console_report_update_interval_seconds: 120
+
+jmx_report_enable: false
+
+csv_report_enable: true
+csv_report_update_interval_seconds: 1
+
+csv_gauges_update_interval_milis: 1000
 
 queue_publishers:
   - queue_name: testQueue1
     message_count: 100
-    port: 5672
     parallel_threads: 3
 
   - queue_name: testQueue2
@@ -121,15 +181,25 @@ virtualhost_name: carbon
 username: admin
 password: admin
 hostname: localhost
+port: 5672
+print_per_messages: 1000
+
+console_report_enable: true
+console_report_update_interval_seconds: 120
+
+jmx_report_enable: false
+
+csv_report_enable: true
+csv_report_update_interval_seconds: 1
+
+csv_gauges_update_interval_milis: 1000
 
 queue_publishers:
   - queue_name: testQueue
     message_count: 100
-    port: 5672
 
 queue_subscribers:
   - queue_name: testQueue
-    port: 5672
     message_count: 100
 
 ```
@@ -151,11 +221,22 @@ virtualhost_name: carbon
 username: admin
 password: admin
 hostname: localhost
+port: 5672
+print_per_messages: 1000
+
+console_report_enable: true
+console_report_update_interval_seconds: 120
+
+jmx_report_enable: false
+
+csv_report_enable: true
+csv_report_update_interval_seconds: 1
+
+csv_gauges_update_interval_milis: 1000
 
 topic_publishers:
   - queue_name: games.football.sriLanka
     message_count: 100
-    port: 5672
     parallel_threads: 2
 
 durable_subscribers:
@@ -167,5 +248,47 @@ durable_subscribers:
 ```
 
 Note that we have the attribute **sub_id** and **unsubscribe_on_finish** attributes here. For durable subscriptions sub_id, for subscription id, attribute is mandatory. If Unsubscribe_on_finish is not present it will default to false. Hence the subscriber will disconnect at the end of test.
+
+## Transactional publishing
+
+To publish messages in a transactional manner you can use the following configuration.
+
+```
+initial_context_factory: org.wso2.andes.jndi.PropertiesFileInitialContextFactory
+connection_factory_name_prefix: connectionfactory
+connection_factory_name: andesConnectionfactory
+
+client_id: carbon
+virtualhost_name: carbon
+
+username: admin
+password: admin
+hostname: localhost
+port: 5672
+print_per_messages: 1000
+
+console_report_enable: true
+console_report_update_interval_seconds: 120
+
+jmx_report_enable: false
+
+csv_report_enable: true
+csv_report_update_interval_seconds: 1
+
+csv_gauges_update_interval_milis: 1000
+
+queue_publishers:
+  - queue_name: testQueue
+    message_count: 100
+    transaction_enable: true
+    transaction_batch_size: 100
+
+queue_subscribers:
+  - queue_name: testQueue
+    port: 5672
+    message_count: 100
+```
+
+Addition here is the `transaction_enable` attribute and the `transaction_batch_size` attribute. By setting `transactional_enable` to `true` the publisher will publish messages in a transactional manner. If we set the `transaction_batch_size` we inform the publisher to batch transactional messages before committing. This is the maximum batch size of a commit. This can be a lesser value. Underneath client uses Disruptor to batch and commit messages to the broker.  
 
 For more details on the attributes see the [Configuration attributes in detail](https://github.com/Asitha/andes-test-client/wiki/Configuration-attributes-in-detail) page
